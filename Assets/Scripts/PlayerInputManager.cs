@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,33 +9,65 @@ public class PlayerInputManager : MonoBehaviour
 
     private bool player1Joined = false;
     private bool player2Joined = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
+    public Color[] playerColor = new Color[] { Color.blue, Color.red };
+
+    public int maxPlayers = 2;
+
+    public HashSet<InputDevice> joinedDevices = new HashSet<InputDevice>();
+
+    private void Start()
+    {
+        player1Joined = false;
+        player2Joined = false;
+
+
+    }
     void Update()
     {
+        if(joinedDevices.Count >= maxPlayers) { return; }
+
         foreach (var gamePad in Gamepad.all)
         {
-            /*if (gamePad.buttonEast.wasPressedThisFrame && !player1Joined)
-            {
-                PlayerInput.Instantiate(playerPrefab,
-                    controlScheme: "Gamepad",
-                    pairWithDevice: gamePad);
+            if (joinedDevices.Contains(gamePad)) { continue; }
 
-                player1Joined = true;
-            }*/
-/*            else if (gamePad.buttonEast.wasPressedThisFrame && !player2Joined)
+            if (gamePad.buttonSouth.wasPressedThisFrame)
             {
-                PlayerInput.Instantiate(playerPrefab,
-                    controlScheme: "Gamepad",
-                    pairWithDevice: gamePad);
+                PlayerInput playerSpawned = SpawnPlayer(gamePad);
+                PlayerManager playerManager = playerSpawned.GetComponent<PlayerManager>();
+                SpriteRenderer spriteRenderer = playerSpawned.GetComponentInChildren<SpriteRenderer>();
 
-                player2Joined = true;
-            }*/
+                if (!player1Joined)
+                {
+                    playerManager.playerName = "Player 1";
+                    spriteRenderer.color = playerColor[0];
+
+                    player1Joined = true;
+                }
+                else if (!player2Joined)
+                {
+                    playerManager.playerName = "Player 2";
+                    spriteRenderer.color = playerColor[1];
+
+                    player2Joined = true;
+                }
+            }
         }
+    }
+
+    private PlayerInput SpawnPlayer(Gamepad gamePad)
+    {
+        int playerIndex = joinedDevices.Count;
+
+        PlayerInput newPlayer = PlayerInput.Instantiate(playerPrefab,
+            playerIndex: playerIndex,
+            controlScheme: "Gamepad",
+            pairWithDevice: gamePad);
+
+        newPlayer.transform.position = spawnPoints[playerIndex].position;
+
+        joinedDevices.Add(gamePad);
+
+        return newPlayer;
     }
 }
