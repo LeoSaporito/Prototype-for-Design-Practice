@@ -20,8 +20,6 @@ public class PlayerInputManager : MonoBehaviour
     {
         player1Joined = false;
         player2Joined = false;
-
-
     }
     void Update()
     {

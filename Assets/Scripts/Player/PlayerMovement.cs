@@ -14,4 +14,8 @@ public class PlayerMovement : MonoBehaviour
             directionalInput.x * moveSpeed * Time.fixedDeltaTime,
             directionalInput.y * moveSpeed * Time.fixedDeltaTime);
     }
+    public void MoveRoom(Transform gridSpaceTransform)
+    {
+        transform.position = gridSpaceTransform.transform.position;
+    }
 }
