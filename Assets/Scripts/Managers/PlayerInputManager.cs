@@ -13,8 +13,25 @@ public class PlayerInputManager : MonoBehaviour
     public Color[] playerColor = new Color[] { Color.blue, Color.red };
 
     public int maxPlayers = 2;
-
     public HashSet<InputDevice> joinedDevices = new HashSet<InputDevice>();
+
+    public GameObject player1;
+    public GameObject player2;
+
+    private void Awake()
+    {
+        //Singleton
+        int numberOfPlayerInputManagers = FindObjectsByType<PlayerInputManager>(FindObjectsSortMode.None).Length;
+
+        if (numberOfPlayerInputManagers > 1)
+        {
+            Destroy(gameObject);
+        }
+        else
+        {
+            DontDestroyOnLoad(gameObject);
+        }
+    }
 
     private void Start()
     {
