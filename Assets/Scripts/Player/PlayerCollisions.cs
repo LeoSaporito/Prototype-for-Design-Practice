@@ -12,9 +12,9 @@ public class PlayerCollisions : MonoBehaviour
     {
         if(other.CompareTag("Room"))
         {
-            playerManager.currentRoom = other.gameObject;
+            playerManager.roomCurrentlyIn = other.gameObject;
 
-            transform.SetParent(playerManager.currentRoom.transform);
+            transform.SetParent(playerManager.roomCurrentlyIn.transform);
         }
     }
 }

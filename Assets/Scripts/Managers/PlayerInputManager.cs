@@ -56,6 +56,8 @@ public class PlayerInputManager : MonoBehaviour
                 {
                     playerManager.playerName = "Player 1";
                     spriteRenderer.color = playerColor[0];
+                    
+                    AddPlayerToLevelManager(playerManager);
 
                     player1Joined = true;
                 }
@@ -64,6 +66,8 @@ public class PlayerInputManager : MonoBehaviour
                     playerManager.playerName = "Player 2";
                     spriteRenderer.color = playerColor[1];
 
+                    AddPlayerToLevelManager(playerManager);
+                    
                     player2Joined = true;
                 }
             }
@@ -84,5 +88,21 @@ public class PlayerInputManager : MonoBehaviour
         joinedDevices.Add(gamePad);
 
         return newPlayer;
+    }
+
+    private void AddPlayerToLevelManager(PlayerManager playerManager)
+    {
+        LevelManager levelManager = FindFirstObjectByType<LevelManager>();
+
+        if (levelManager.player1 == null)
+        {
+            levelManager.player1 = playerManager;       
+        }
+        else
+        {
+            levelManager.player2 = playerManager;
+        }
+
+        levelManager.PlayerAdded(playerManager);
     }
 }

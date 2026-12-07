@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Net;
 using UnityEngine;
 
 public class RoomManager : MonoBehaviour
@@ -6,6 +7,8 @@ public class RoomManager : MonoBehaviour
     public List<GameObject> leftRooms = new List<GameObject>();
     public List<GameObject> rightRooms = new List<GameObject>();
     public List<GameObject> gridSpaces = new List<GameObject>();
+
+    public GameObject midpoint;
 
     public GameObject[,] roomPositions;
 
@@ -26,8 +29,6 @@ public class RoomManager : MonoBehaviour
 
             if (hit.collider != null)
             {
-                //print(hit.collider.name);
-
                 SetRoomPosition(hit.collider.gameObject, gridSpace);
             }
             else
@@ -40,6 +41,8 @@ public class RoomManager : MonoBehaviour
     {
         RoomData roomData = roomObj.GetComponent<RoomData>();
         EmptyData emptyData = gridSpace.GetComponent<EmptyData>();
+
+        emptyData.roomObj = roomObj;
         roomData.currentGridSpace = gridSpace;
 
         roomData.SetXPosition(emptyData.xPosition);
@@ -60,11 +63,52 @@ public class RoomManager : MonoBehaviour
     public void EmptyRoomPosition(int x, int y, GameObject roomObj)
     {
         RoomData roomData = roomObj.GetComponent<RoomData>();
+        EmptyData emptyData = roomData.currentGridSpace.GetComponent<EmptyData>();
 
+        emptyData.roomObj = null;
         roomPositions[x, y] = roomData.currentGridSpace;
     }
     public GameObject GetGridSpacePosition(int x, int y)
     {
         return roomPositions[x, y];
+    }
+    public bool PositionOnLevel(int x, int y)
+    {
+        if (x < 0 || y < 0 || x >= roomPositions.GetLength(0) || y >= roomPositions.GetLength(1))
+        {
+            return false;
+        }
+
+        return true;
+    }
+    public void RoomPassesMidpoint(GameObject roomObj)
+    {
+        foreach (GameObject room in rightRooms)
+        {
+            if (roomObj == room)
+            { 
+                if (roomObj.transform.position.x < midpoint.transform.position.x)
+                {
+                    leftRooms.Add(roomObj);
+                    rightRooms.Remove(roomObj);
+
+                    return;
+                }
+            }
+        }
+
+        foreach (GameObject room in leftRooms)
+        {
+            if (roomObj == room)
+            { 
+                if (roomObj.transform.position.x > midpoint.transform.position.x)
+                {
+                    rightRooms.Add(roomObj);
+                    leftRooms.Remove(roomObj);
+
+                    return;
+                }
+            }
+        }
     }
 }
