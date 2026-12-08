@@ -91,10 +91,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerInputManager
   playerPrefab: {fileID: 6616175140816263758, guid: 9792dc45097186845ab28744589776bc, type: 3}
-  spawnPoints:
+  playerRoomSelectionOutlinePrefab: {fileID: 8030875290688773243, guid: b8b580d3cca32be43844e2746e3357c2, type: 3}
+  playerSpawnPoints:
+  - {fileID: 0}
+  - {fileID: 0}
+  selectionOutlineSpawnPoints:
   - {fileID: 0}
   - {fileID: 0}
   playerColor:
   - {r: 0, g: 0, b: 1, a: 1}
   - {r: 1, g: 0, b: 0, a: 1}
   maxPlayers: 2
+  player1: {fileID: 0}
+  player2: {fileID: 0}

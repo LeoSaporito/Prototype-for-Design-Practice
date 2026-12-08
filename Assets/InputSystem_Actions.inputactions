@@ -7,19 +7,9 @@
             "id": "df70fa95-8a34-4494-b137-73ab6b9c7d37",
             "actions": [
                 {
-                    "name": "MoveRoom",
+                    "name": "MovePlayer",
                     "type": "Value",
                     "id": "6b444451-8a00-4d00-a97e-f47457f736a8",
-                    "expectedControlType": "Vector2",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": true,
-                    "priority": 0
-                },
-                {
-                    "name": "ChangeRoom",
-                    "type": "Value",
-                    "id": "a7ac2437-552c-4f4c-af47-b657f7c56fdf",
                     "expectedControlType": "Vector2",
                     "processors": "",
                     "interactions": "",
@@ -187,7 +177,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Gamepad",
-                    "action": "MoveRoom",
+                    "action": "MovePlayer",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -198,7 +188,7 @@
                     "interactions": "",
                     "processors": "",
                     "groups": ";Keyboard&Mouse;Touch",
-                    "action": "MoveRoom",
+                    "action": "MovePlayer",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
@@ -209,25 +199,14 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Joystick",
-                    "action": "MoveRoom",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "6868495f-03d2-4d75-af9a-b5641ac38d30",
-                    "path": "<Gamepad>/dpad",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "ChangeRoom",
+                    "action": "MovePlayer",
                     "isComposite": false,
                     "isPartOfComposite": false
                 },
                 {
                     "name": "",
                     "id": "ba73b98b-9c97-4dbd-b3c6-ab9477fb3e28",
-                    "path": "<Gamepad>/buttonEast",
+                    "path": "<Gamepad>/buttonSouth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

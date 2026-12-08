@@ -9,8 +9,6 @@ public class PlayerManager : MonoBehaviour
 {
     [Header ("Player Data")]
     public string playerName;
-    public int xPosition;
-    public int yPosition;
     public GameObject roomCurrentlyIn;
     public GameObject roomToMove;
 

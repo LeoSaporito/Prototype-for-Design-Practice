@@ -26,5 +26,10 @@ public class RoomData : MonoBehaviour
         {
             player = collision.gameObject;
         }
+
+        if (collision.gameObject.CompareTag("Empty"))
+        {
+            currentGridSpace = collision.gameObject;
+        }
     }
 }

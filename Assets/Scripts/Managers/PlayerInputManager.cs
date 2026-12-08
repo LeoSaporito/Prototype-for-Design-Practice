@@ -48,54 +48,76 @@ public class PlayerInputManager : MonoBehaviour
         {
             if (joinedDevices.Contains(gamePad)) { continue; }
 
-            if (gamePad.buttonSouth.wasPressedThisFrame)
+            if (gamePad.buttonEast.wasPressedThisFrame)
             {
-                PlayerInput playerSpawned = SpawnPlayer(gamePad);
-                PlayerManager playerManager = playerSpawned.GetComponent<PlayerManager>();
-                SpriteRenderer spriteRenderer = playerSpawned.GetComponentInChildren<SpriteRenderer>();
 
                 if (!player1Joined)
                 {
-                    playerManager.playerName = "Player 1";
-                    spriteRenderer.color = playerColor[0];
+                    //Spawn player
+                    PlayerInput playerSpawned = Player(gamePad, 0);
+                    playerSpawned.GetComponent<PlayerManager>().playerName = "Player 1";
+                                       
+                    //Spawn outline
+                    GameObject selectOutlineSpawned = SelectOutline(0);
                     
-                    AddPlayerToLevelManager(playerManager);
-
+                    //Initialize select outline to the PlayerManager script
+                    playerSpawned.GetComponent<PlayerManager>().roomSelect = selectOutlineSpawned;
+                   
                     player1Joined = true;
                 }
                 else if (!player2Joined)
                 {
-                    playerManager.playerName = "Player 2";
-                    spriteRenderer.color = playerColor[1];
+                    //Spawn player
+                    PlayerInput playerSpawned = Player(gamePad, 1);
+                    playerSpawned.GetComponent<PlayerManager>().playerName = "Player 1";
 
-                    AddPlayerToLevelManager(playerManager);
-                    
+                    //Spawn outline
+                    GameObject selectOutlineSpawned = SelectOutline(1);
+
+                    //Initialize select outline to the PlayerManager script
+                    playerSpawned.GetComponent<PlayerManager>().roomSelect = selectOutlineSpawned;
+
                     player2Joined = true;
                 }
             }
         }
     }
-
-    private PlayerInput SpawnPlayer(Gamepad gamePad)
+    private PlayerInput Player(Gamepad gamePad, int index)
     {
         int playerIndex = joinedDevices.Count;
 
+        //Spawn player
         PlayerInput newPlayer = PlayerInput.Instantiate(playerPrefab,
             playerIndex: playerIndex,
             controlScheme: "Gamepad",
             pairWithDevice: gamePad);
 
-        GameObject selectionOutline = Instantiate(playerRoomSelectionOutlinePrefab, 
-            selectionOutlineSpawnPoints[playerIndex].position, 
-            Quaternion.identity);
+        //Set color of outline
+        SpriteRenderer playerSpriteRenderer = newPlayer.GetComponentInChildren<SpriteRenderer>();
+        playerSpriteRenderer.color = playerColor[index];
+        
+        //Set position of player
+        PlayerManager playerManager = newPlayer.GetComponent<PlayerManager>();
+        newPlayer.transform.position = playerSpawnPoints[index].position;
 
-        newPlayer.transform.position = playerSpawnPoints[playerIndex].position;
-
-        newPlayer.GetComponent<PlayerManager>().roomSelect = selectionOutline;
+        AddPlayerToLevelManager(playerManager);
 
         joinedDevices.Add(gamePad);
 
         return newPlayer;
+    }
+    private GameObject SelectOutline(int playerIndex)
+    {        
+        //Spawn outline
+        GameObject selectionOutline = Instantiate(playerRoomSelectionOutlinePrefab,
+            selectionOutlineSpawnPoints[playerIndex].position,
+            Quaternion.identity);
+
+        //Set color of outline
+        SpriteRenderer selectOutlineSpriteRenderer = selectionOutline.GetComponent<SpriteRenderer>();
+        selectOutlineSpriteRenderer.color = playerColor[playerIndex];
+
+        return selectionOutline;
     }
 
     private void AddPlayerToLevelManager(PlayerManager playerManager)
