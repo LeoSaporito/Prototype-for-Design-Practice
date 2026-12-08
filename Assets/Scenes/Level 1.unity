@@ -234,6 +234,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 2
   yPosition: 1
+  roomObj: {fileID: 0}
 --- !u!1 &135855412
 GameObject:
   m_ObjectHideFlags: 0
@@ -280,6 +281,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 0
   yPosition: 1
+  roomObj: {fileID: 0}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,6 +501,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 1
   yPosition: 1
+  roomObj: {fileID: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -629,6 +632,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 0
   yPosition: 0
+  roomObj: {fileID: 0}
 --- !u!1001 &723861429
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -750,6 +754,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 0
   yPosition: 2
+  roomObj: {fileID: 0}
 --- !u!1 &1112870337
 GameObject:
   m_ObjectHideFlags: 0
@@ -796,6 +801,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 2
   yPosition: 2
+  roomObj: {fileID: 0}
 --- !u!1 &1118583696
 GameObject:
   m_ObjectHideFlags: 0
@@ -842,6 +848,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 1
   yPosition: 2
+  roomObj: {fileID: 0}
 --- !u!1 &1345551841
 GameObject:
   m_ObjectHideFlags: 0
@@ -994,6 +1001,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 3
   yPosition: 0
+  roomObj: {fileID: 0}
 --- !u!1 &1603495201 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8558760098074803153, guid: 575d3375907329c43871c89c24264178, type: 3}
@@ -1050,6 +1058,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 1
   yPosition: 0
+  roomObj: {fileID: 0}
 --- !u!1001 &1762511585
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1171,6 +1180,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 2
   yPosition: 0
+  roomObj: {fileID: 0}
 --- !u!1 &1830159742
 GameObject:
   m_ObjectHideFlags: 0
@@ -1217,6 +1227,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 3
   yPosition: 1
+  roomObj: {fileID: 0}
 --- !u!1 &1831298227
 GameObject:
   m_ObjectHideFlags: 0
@@ -1306,6 +1317,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EmptyData
   xPosition: 3
   yPosition: 2
+  roomObj: {fileID: 0}
 --- !u!1 &2035755303
 GameObject:
   m_ObjectHideFlags: 0
@@ -1544,13 +1556,17 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8164747997481307335, guid: e233663f81f1d064bbb4ca2bb52e1768, type: 3}
+      propertyPath: spawnPoints.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164747997481307335, guid: e233663f81f1d064bbb4ca2bb52e1768, type: 3}
       propertyPath: 'spawnPoints.Array.data[0]'
       value: 
       objectReference: {fileID: 1603495203}
     - target: {fileID: 8164747997481307335, guid: e233663f81f1d064bbb4ca2bb52e1768, type: 3}
       propertyPath: 'spawnPoints.Array.data[1]'
       value: 
-      objectReference: {fileID: 723861433}
+      objectReference: {fileID: 2049135909}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

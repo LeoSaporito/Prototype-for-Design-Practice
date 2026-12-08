@@ -94,19 +94,45 @@ public class PlayerMovement : MonoBehaviour
         {
             return;
         }
-        else
+       
+        if(playerManager.playerName == "Player 1")
         {
-            playerManager.roomManager.EmptyRoomPosition(roomData.xPosition, roomData.yPosition, roomData.gameObject);
-            playerManager.roomManager.SetRoomPosition(playerManager.roomToMove, gridSpace);
-            roomData.MoveRoom(gridSpace.transform);
-
-            if (!roomMidpointCheck)
+            foreach (GameObject room in (playerManager.roomManager.leftRooms))
             {
-                playerManager.roomManager.RoomPassesMidpoint(playerManager.roomToMove);
+                if (room == playerManager.roomToMove)
+                {
+                    RoomMovement(roomData, gridSpace);
 
-                roomMidpointCheck = true;
+                    return;
+                }
             }
-        }        
+        }
+        else if (playerManager.playerName == "Player 2")
+        {
+            foreach (GameObject room in (playerManager.roomManager.rightRooms))
+            {
+                if (room == playerManager.roomToMove)
+                {
+                    RoomMovement(roomData, gridSpace);
+
+                    return;
+                }                
+            }
+        }
+    }
+
+    private void RoomMovement(RoomData roomData, GameObject gridSpace)
+    {
+        playerManager.roomManager.EmptyRoomPosition(roomData.xPosition, roomData.yPosition, roomData.gameObject);
+        playerManager.roomManager.SetRoomPosition(playerManager.roomToMove, gridSpace);
+        roomData.MoveRoom(gridSpace.transform);
+
+        if (!roomMidpointCheck)
+        {
+            playerManager.roomManager.RoomPassesMidpoint(playerManager.roomToMove);
+
+            roomMidpointCheck = true;
+        }
     }
 
     // <<-------------- CHANGING THE ROOMS -------------->> //
@@ -152,20 +178,29 @@ public class PlayerMovement : MonoBehaviour
             canChangeRoom = true;
         }
     }
-    private void ChangeRoom(int x, int y)
+    private void ChangeRoom(int xIncrement, int yIncrement)
     {
-        RoomData roomData = playerManager.roomToMove.GetComponent<RoomData>();
+        RoomData roomData = playerManager.roomToMove.GetComponent<RoomData>();      
 
-        print(roomData.xPosition + x + ", " + (roomData.yPosition + y));
-        EmptyData emptyData = playerManager.roomManager.GetGridSpacePosition(roomData.xPosition + x, roomData.yPosition + y).GetComponent<RoomData>().currentGridSpace.GetComponent<EmptyData>();
+        int xPosition = roomData.xPosition;
+        int yPosition = roomData.yPosition;
 
-        if (emptyData.roomObj == null)
+        int x = xPosition + xIncrement;
+        int y = yPosition + yIncrement;
+
+        //print(roomData.xPosition + x + ", " + (roomData.yPosition + y));
+        
+        while (playerManager.roomManager.PositionOnLevel(x, y) && playerManager.roomManager.GetGridSpacePosition(x, y).CompareTag("Empty"))
         {
-            return;
+            x += xIncrement;
+            y += yIncrement;
         }
-        else
+
+        if (playerManager.roomManager.PositionOnLevel(x, y) && 
+            playerManager.roomManager.GetGridSpacePosition(x, y).CompareTag("Room") && 
+            playerManager.roomManager.GetGridSpacePosition(x, y).transform.position.x < playerManager.roomManager.midpoint.transform.position.x)
         {
-            playerManager.roomToMove = emptyData.roomObj;
-        }        
+            playerManager.roomToMove = playerManager.roomManager.GetGridSpacePosition(x, y);
+        }
     }
 }
