@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3967153341914054387}
   - component: {fileID: 7401968308023060008}
+  - component: {fileID: 6523166658147074891}
   m_Layer: 0
   m_Name: Bottom Door
   m_TagString: Untagged
@@ -91,6 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &6523166658147074891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2471026653048973362}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 593e2a4b6ea06bd4b99b9e123ad33523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorData
+  doorDirection: Bottom
 --- !u!1 &3523532001918997670
 GameObject:
   m_ObjectHideFlags: 0
@@ -101,6 +115,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6889063540909091767}
   - component: {fileID: 7372513153056025262}
+  - component: {fileID: 3397620812483995471}
   m_Layer: 0
   m_Name: Right Door
   m_TagString: Untagged
@@ -182,6 +197,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &3397620812483995471
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3523532001918997670}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 593e2a4b6ea06bd4b99b9e123ad33523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorData
+  doorDirection: Right
 --- !u!1 &7365911831925852030
 GameObject:
   m_ObjectHideFlags: 0
@@ -196,7 +224,7 @@ GameObject:
   - component: {fileID: 2962916272422936924}
   - component: {fileID: 3644281636023675201}
   m_Layer: 0
-  m_Name: Room (RD)
+  m_Name: Room (RB)
   m_TagString: Room
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

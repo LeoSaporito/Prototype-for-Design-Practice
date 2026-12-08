@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6052791528650947385}
   - component: {fileID: 1089035163693555472}
+  - component: {fileID: 5856944284254247417}
   m_Layer: 0
   m_Name: Right Door
   m_TagString: Untagged
@@ -91,6 +92,19 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!114 &5856944284254247417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99441592378370444}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 593e2a4b6ea06bd4b99b9e123ad33523, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DoorData
+  doorDirection: Right
 --- !u!1 &6108548186276480177
 GameObject:
   m_ObjectHideFlags: 0

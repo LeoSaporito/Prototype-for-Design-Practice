@@ -69,7 +69,7 @@ public class PlayerInputManager : MonoBehaviour
                 {
                     //Spawn player
                     PlayerInput playerSpawned = Player(gamePad, 1);
-                    playerSpawned.GetComponent<PlayerManager>().playerName = "Player 1";
+                    playerSpawned.GetComponent<PlayerManager>().playerName = "Player 2";
 
                     //Spawn outline
                     GameObject selectOutlineSpawned = SelectOutline(1);

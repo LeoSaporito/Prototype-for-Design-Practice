@@ -2245,7 +2245,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 891023441875904029, guid: e321b2196c831574f99062779c592495, type: 3}
       propertyPath: m_Name
-      value: Room (TLD)
+      value: Room (TLB)
       objectReference: {fileID: 0}
     - target: {fileID: 4690256784249406903, guid: e321b2196c831574f99062779c592495, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2342,7 +2342,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7365911831925852030, guid: 5401aeba0cf07cc4dae50b8b13254373, type: 3}
       propertyPath: m_Name
-      value: Room (RD)
+      value: Room (RB)
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1,5 +1,6 @@
 using UnityEditor.EditorTools;
 using UnityEngine;
+using System.Collections;
 using UnityEngine.InputSystem;
 
 public class PlayerMovement : MonoBehaviour
@@ -11,15 +12,15 @@ public class PlayerMovement : MonoBehaviour
 
     [Header("Data")]
     public float moveSpeed = 5f;
-    public bool canMoveRoom;
-    public bool canChangeRoom;
-    public bool roomMidpointCheck;
     [Header("Room Selected Data")]
     public bool canMoveRoomSelect;
-    public bool isRoomSelected;
     public GameObject roomSelectGridPosition;
     public RoomSelectData roomSelectData;
     public bool roomSelected;
+    public AnimationCurve animationCurve;
+    public float animationCurveProgress;
+    public float animationCurveDuration;
+    private Coroutine moveRoomSelectCoroutine;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -31,9 +32,6 @@ public class PlayerMovement : MonoBehaviour
     }
     void Update()
     {
-        /*        MoveRoomInput();
-                ChangeRoomInput();*/
-
         MoveRoomSelectInput();
         MoveRoom();
     }
@@ -90,7 +88,6 @@ public class PlayerMovement : MonoBehaviour
             inputManager.moveRoomSelectInput.x < 0.75f && inputManager.moveRoomSelectInput.x > -0.75f)
         {
             canMoveRoomSelect = true;
-            roomMidpointCheck = false;
         }
     }
     private void MoveRoomSelect(int x, int y)
@@ -108,16 +105,37 @@ public class PlayerMovement : MonoBehaviour
         if (newEmptyData.roomObj != null && roomSelected) { return; }
 
         //Move the room select
-        playerManager.roomSelect.transform.position = playerManager.roomManager.GetGridSpacePosition(emptyData.xPosition + x, emptyData.yPosition + y).transform.position;
+        #region
+        /*        if(moveRoomSelectCoroutine != null) { return; }
+                else if (moveRoomSelectCoroutine == null) { moveRoomSelectCoroutine = StartCoroutine(MoveRoomSelectUpdate(spaceToMoveInto, x, y)); }*/
+        #endregion
+        playerManager.roomSelect.transform.position = spaceToMoveInto.transform.position;
+    }
+    private IEnumerator MoveRoomSelectUpdate(GameObject spaceToMoveInto, int x, int y)
+    {
+        while (animationCurveProgress < animationCurveDuration)
+        {
+            animationCurveProgress += Time.deltaTime;
+
+            playerManager.roomSelect.transform.position = Vector3.Lerp(playerManager.roomSelect.transform.position,
+                spaceToMoveInto.transform.position,
+                animationCurve.Evaluate(animationCurveProgress / animationCurveDuration));
+
+            yield return null;
+        }
+
+        animationCurveProgress = 0;
+        moveRoomSelectCoroutine = null;
+        yield return null;
     }
     public void SelectRoomInput()
     {
         //Prevent the player from selecting an empty grid space
         if(roomSelectData.room == null) { return; }
         //Prevent the player from moving the room that the other player is currently in
-        if(roomSelectData.room.GetComponent<RoomData>().player != null) { return; }
+        if(roomSelectData.room.GetComponent<RoomData>().player != null) { return; }        
 
-        if (roomSelectData.room != null && roomSelected == false)
+        if (roomSelectData.room != null && roomSelected == false && !PreventPastMidpointSelect())
         {
             roomSelected = true;
         }
@@ -137,5 +155,27 @@ public class PlayerMovement : MonoBehaviour
         {
             playerManager.roomToMove = null;
         }
+    }
+    //Prevent the player from selecting anything past the midpoint
+    private bool PreventPastMidpointSelect()
+    {
+        string playerName = playerManager.playerName;
+
+        if (playerName == "Player 1")
+        {
+            if (roomSelectData.transform.position.x > playerManager.roomManager.midpoint.transform.position.x)
+            {
+                return true;
+            }
+        }
+        else if(playerName == "Player 2")
+        {
+            if (roomSelectData.transform.position.x < playerManager.roomManager.midpoint.transform.position.x)
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

@@ -179,3 +179,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 14adaedd603228144b910e24dc75d4af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomSelectData
+  room: {fileID: 0}
+  gridPosition: {fileID: 0}

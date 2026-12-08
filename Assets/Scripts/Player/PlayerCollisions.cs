@@ -17,5 +17,10 @@ public class PlayerCollisions : MonoBehaviour
 
             transform.SetParent(playerManager.roomCurrentlyIn.transform);
         }
+
+        if (other.gameObject.CompareTag("Door"))
+        {
+
+        }
     }
 }

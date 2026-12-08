@@ -9,7 +9,6 @@ public class InputManager : MonoBehaviour
     public Vector2 moveRoomSelectInput;
     private PlayerMovement playerMovement;
     
-
     private void Start()
     {
         //playerManager = GetComponent<PlayerManager>();
