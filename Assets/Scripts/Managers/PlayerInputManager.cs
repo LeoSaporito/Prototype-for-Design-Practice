@@ -5,7 +5,9 @@ using UnityEngine.InputSystem;
 public class PlayerInputManager : MonoBehaviour
 {
     [SerializeField] private GameObject playerPrefab;
-    [SerializeField] private Transform[] spawnPoints;
+    [SerializeField] private GameObject playerRoomSelectionOutlinePrefab;
+    [SerializeField] private Transform[] playerSpawnPoints;
+    [SerializeField] private Transform[] selectionOutlineSpawnPoints;
 
     private bool player1Joined = false;
     private bool player2Joined = false;
@@ -83,7 +85,13 @@ public class PlayerInputManager : MonoBehaviour
             controlScheme: "Gamepad",
             pairWithDevice: gamePad);
 
-        newPlayer.transform.position = spawnPoints[playerIndex].position;
+        GameObject selectionOutline = Instantiate(playerRoomSelectionOutlinePrefab, 
+            selectionOutlineSpawnPoints[playerIndex].position, 
+            Quaternion.identity);
+
+        newPlayer.transform.position = playerSpawnPoints[playerIndex].position;
+
+        newPlayer.GetComponent<PlayerManager>().roomSelect = selectionOutline;
 
         joinedDevices.Add(gamePad);
 

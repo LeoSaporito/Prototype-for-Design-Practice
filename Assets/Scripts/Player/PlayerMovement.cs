@@ -14,35 +14,45 @@ public class PlayerMovement : MonoBehaviour
     public bool canMoveRoom;
     public bool canChangeRoom;
     public bool roomMidpointCheck;
+    [Header("Room Selected Data")]
+    public bool canMoveRoomSelect;
+    public bool isRoomSelected;
+    public GameObject roomSelectGridPosition;
+    public RoomSelectData roomSelectData;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
+
         playerManager = GetComponent<PlayerManager>();
         inputManager = GetComponent<InputManager>();
 
-        canMoveRoom = true;
-        canChangeRoom = true;
+        roomSelectData = playerManager.roomSelect.GetComponent<RoomSelectData>();
+
+        /*        canMoveRoom = true;
+                canChangeRoom = true;*/
     }
     void Update()
     {
-        MoveRoomInput();
-        ChangeRoomInput();
+        /*        MoveRoomInput();
+                ChangeRoomInput();*/
+
+        MoveRoomSelectInput();
     }
     private void FixedUpdate()
     {
-        MovePlayer(inputManager.movePlayerInput);
+        //MovePlayer(inputManager.movePlayerInput);
     }
 
     // <<-------------- MOVING THE PLAYER -------------->> //
-    public void MovePlayer(Vector2 directionalInput)
+    /*public void MovePlayer(Vector2 directionalInput)
     {
         rb.linearVelocity = new Vector2(
             directionalInput.x * moveSpeed * Time.fixedDeltaTime,
             directionalInput.y * moveSpeed * Time.fixedDeltaTime);
-    }
+    }*/
 
     // <<-------------- MOVING THE ROOMS -------------->> //
-    private void MoveRoomInput()
+    /*private void MoveRoomInput()
     {
         if (canMoveRoom)
         {
@@ -94,33 +104,15 @@ public class PlayerMovement : MonoBehaviour
         {
             return;
         }
-       
-        if(playerManager.playerName == "Player 1")
-        {
-            foreach (GameObject room in (playerManager.roomManager.leftRooms))
-            {
-                if (room == playerManager.roomToMove)
-                {
-                    RoomMovement(roomData, gridSpace);
 
-                    return;
-                }
-            }
-        }
-        else if (playerManager.playerName == "Player 2")
+        if (playerManager.playerName == "Player 1")
         {
-            foreach (GameObject room in (playerManager.roomManager.rightRooms))
+            if (roomData.player == null && playerManager.roomToMove.transform.position.x < playerManager.roomManager.midpoint.transform.position.x)
             {
-                if (room == playerManager.roomToMove)
-                {
-                    RoomMovement(roomData, gridSpace);
-
-                    return;
-                }                
+                RoomMovement(roomData, gridSpace);
             }
         }
     }
-
     private void RoomMovement(RoomData roomData, GameObject gridSpace)
     {
         playerManager.roomManager.EmptyRoomPosition(roomData.xPosition, roomData.yPosition, roomData.gameObject);
@@ -133,36 +125,36 @@ public class PlayerMovement : MonoBehaviour
 
             roomMidpointCheck = true;
         }
-    }
+    }*/
 
     // <<-------------- CHANGING THE ROOMS -------------->> //
-    private void ChangeRoomInput()
+    /*private void ChangeRoomInput()
     {
         if (canChangeRoom)
         {
             //Change room up
-            if (Gamepad.current.dpad.up.wasPressedThisFrame)
+            if (inputManager.changeRoomInput.y == 1)
             {
                 ChangeRoom(0, 1);
 
                 canChangeRoom = false;
             }
             //Change room down
-            else if (Gamepad.current.dpad.down.wasPressedThisFrame)
+            else if (inputManager.changeRoomInput.y == -1)
             {
                 ChangeRoom(0, -1);
 
                 canChangeRoom = false;
             }
             //Change room left
-            else if (Gamepad.current.dpad.left.wasPressedThisFrame)
+            else if (inputManager.changeRoomInput.x == -1)
             {
                 ChangeRoom(-1, 0);            
                 
                 canChangeRoom = false;
             }
             //Change room right
-            else if (Gamepad.current.dpad.right.wasPressedThisFrame)
+            else if (inputManager.changeRoomInput.x == 1)
             {
                 ChangeRoom(1, 0);            
                 
@@ -170,10 +162,7 @@ public class PlayerMovement : MonoBehaviour
             }
         }
 
-        if (Gamepad.current.dpad.up.wasReleasedThisFrame ||
-            Gamepad.current.dpad.down.wasReleasedThisFrame ||
-            Gamepad.current.dpad.left.wasReleasedThisFrame ||
-            Gamepad.current.dpad.right.wasReleasedThisFrame)
+        if (inputManager.changeRoomInput == Vector2.zero)
         {
             canChangeRoom = true;
         }
@@ -202,5 +191,58 @@ public class PlayerMovement : MonoBehaviour
         {
             playerManager.roomToMove = playerManager.roomManager.GetGridSpacePosition(x, y);
         }
+    }*/
+
+    // <<-------------- SELECTING ROOMS -------------->> //
+    private void MoveRoomSelectInput()
+    {
+        if (canMoveRoomSelect)
+        {
+            //Move room up
+            if (inputManager.moveRoomSelectInput.y >= 0.75f)
+            {
+                MoveRoomSelect(0, 1);
+
+                canMoveRoomSelect = false;
+            }
+            //Move room down
+            else if (inputManager.moveRoomSelectInput.y <= -0.75f)
+            {
+                MoveRoomSelect(0, -1);
+
+                canMoveRoomSelect = false;
+            }
+            //Move room left
+            else if (inputManager.moveRoomSelectInput.x <= -0.75f)
+            {
+                MoveRoomSelect(-1, 0);
+
+                canMoveRoomSelect = false;
+            }
+            //Move room right
+            else if (inputManager.moveRoomSelectInput.x >= 0.75f)
+            {
+                MoveRoomSelect(1, 0);
+
+                canMoveRoomSelect = false;
+            }
+        }
+
+        //Reset after room is move
+        if (inputManager.moveRoomSelectInput.y < 0.75f && inputManager.moveRoomSelectInput.y > -0.75f &&
+            inputManager.moveRoomSelectInput.x < 0.75f && inputManager.moveRoomSelectInput.x > -0.75f)
+        {
+            canMoveRoomSelect = true;
+            roomMidpointCheck = false;
+        }
+    }
+    private void MoveRoomSelect(int x, int y)
+    {
+        //Get the "grid position object" (its just an empty game object) the room select is on
+        roomSelectGridPosition = roomSelectData.gridPosition;
+        //Get the script on the empty object
+        EmptyData emptyData = roomSelectGridPosition.GetComponent<EmptyData>();
+        //Move the room select
+        playerManager.roomSelect.transform.position = playerManager.roomManager.GetGridSpacePosition(emptyData.xPosition + x, emptyData.yPosition + y).transform.position;
     }
 }

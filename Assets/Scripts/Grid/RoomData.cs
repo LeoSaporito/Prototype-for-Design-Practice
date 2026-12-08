@@ -3,6 +3,7 @@ using UnityEngine;
 public class RoomData : MonoBehaviour
 {
     public GameObject currentGridSpace;
+    public GameObject player;
     public int xPosition;
     public int yPosition;
 
@@ -17,5 +18,13 @@ public class RoomData : MonoBehaviour
     public void SetYPosition(int yNewPosition)
     {
         yPosition = yNewPosition;
+    }
+
+    private void OnTriggerEnter2D(Collider2D collision)
+    {
+        if (collision.gameObject.CompareTag("Player"))
+        {
+            player = collision.gameObject;
+        }
     }
 }

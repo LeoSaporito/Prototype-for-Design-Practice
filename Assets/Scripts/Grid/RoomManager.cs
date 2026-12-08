@@ -27,7 +27,7 @@ public class RoomManager : MonoBehaviour
         {
             RaycastHit2D hit = Physics2D.Raycast(gridSpace.transform.position, Vector2.zero);
 
-            if (hit.collider != null)
+            if (hit.collider != null && hit.collider.gameObject.CompareTag("Room"))
             {
                 SetRoomPosition(hit.collider.gameObject, gridSpace);
             }

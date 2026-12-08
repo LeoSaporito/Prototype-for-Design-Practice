@@ -159,22 +159,6 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 3746242574593537622}
         m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
-        m_MethodName: OnMovePlayer
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-    m_ActionId: 351f2ccd-1f9f-44bf-9bec-d62ac5c5f408
-    m_ActionName: 'Player/Move[/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
-  - m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 3746242574593537622}
-        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
         m_MethodName: OnMoveRoom
         m_Mode: 0
         m_Arguments:
@@ -243,6 +227,26 @@ MonoBehaviour:
         m_CallState: 2
     m_ActionId: a7ac2437-552c-4f4c-af47-b657f7c56fdf
     m_ActionName: 'Player/ChangeRoom[/SwitchProControllerHID/dpad]'
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3746242574593537622}
+        m_TargetAssemblyTypeName: InputManager, Assembly-CSharp
+        m_MethodName: OnMoveRoomSelect
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: cd01ec70-4aef-42a8-a53f-e2aac662f637
+    m_ActionName: 'Player/MoveRoomSelect[/SwitchProControllerHID/leftStick,/DualShock4GamepadHID/leftStick,/Keyboard/w,/Keyboard/upArrow,/Keyboard/s,/Keyboard/downArrow,/Keyboard/a,/Keyboard/leftArrow,/Keyboard/d,/Keyboard/rightArrow]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 81ffe30f-a90a-4380-9976-afafea48aedf
+    m_ActionName: 'Player/SelectRoom[/SwitchProControllerHID/buttonEast,/DualShock4GamepadHID/buttonEast]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: Gamepad
   m_DefaultActionMap: Player
@@ -334,6 +338,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
   playerName: 
+  xPosition: 0
+  yPosition: 0
+  roomCurrentlyIn: {fileID: 0}
+  roomToMove: {fileID: 0}
+  roomManager: {fileID: 0}
+  playerRoomSelectionOutline: {fileID: 0}
 --- !u!114 &3746242574593537622
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -349,6 +359,7 @@ MonoBehaviour:
   movePlayerInput: {x: 0, y: 0}
   moveRoomInput: {x: 0, y: 0}
   changeRoomInput: {x: 0, y: 0}
+  moveRoomSelectInput: {x: 0, y: 0}
 --- !u!114 &-5950751161007479472
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -361,7 +372,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d28e473e39f9af24d85996badb305c27, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+  playerManager: {fileID: 0}
+  inputManager: {fileID: 0}
   moveSpeed: 100
+  canMoveRoom: 0
+  canChangeRoom: 0
+  roomMidpointCheck: 0
+  isRoomSelected: 0
 --- !u!114 &4911449463998139204
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -374,3 +391,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4d3f3be2062c2a34fb4f12b8d5edfabe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerCollisions
+  playerManager: {fileID: 0}
